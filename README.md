@@ -2,7 +2,7 @@
 
 An interactive 3D Kyoto Zen courtyard and mindful habit tracker built around **Kaizen**: small, guilt-free daily wins that compound over time (`1.01^n`).
 
-> **Live Demo:** _Add your deployed URL here (Vercel / Netlify)_
+> **Live Demo:** https://kaizen-garden-v2.netlify.app/
 
 ## Tech Stack
 
