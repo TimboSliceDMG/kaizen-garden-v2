@@ -1,4 +1,4 @@
-# Kaizen Garden — 1% Better Every Day
+# Kaizen Garden: 1% Better Every Day
 
 An interactive 3D Kyoto Zen courtyard and mindful habit tracker built around **Kaizen**: small, guilt-free daily wins that compound over time (`1.01^n`).
 
@@ -21,7 +21,7 @@ An interactive 3D Kyoto Zen courtyard and mindful habit tracker built around **K
   - **8 Unlockable Interactive 3D Relics:** Tsukubai water basin with animated ripple, Yukimi stone lantern with night `pointLight`, mini koi pond with swimming koi, watercolor stone, torii notebook shrine, steaming cast-iron kettle, matcha tea tray, and instanced floating sakura petals.
   - **60fps Performance Discipline:** Clamped `<Canvas dpr={[1, 2]}>`, `InstancedMesh` for pebbles, moss tufts, stars, fireflies, blossom petals, and watering droplets, plus lightweight `1024x1024` shadow maps.
   - **GSAP Camera Choreography:** Smooth damped `OrbitControls` paired with GSAP tweened camera presets (`Courtyard`, `Bonsai`, `Pond & Basin`, `Lantern`, `Hearth`).
-- **Procedural Web Audio Engine:** Zero external audio file requests—synthesizes soothing water drops, bandpass-filtered gravel raking, pentatonic habit chimes, and evolution chords with a persisted mute toggle.
+- **Procedural Web Audio Engine:** Zero external audio file requests. Synthesizes soothing water drops, bandpass-filtered gravel raking, pentatonic habit chimes, and evolution chords with a persisted mute toggle.
 - **Full Offline-First Persistence:** Backwards-compatible with `kaizen_garden_prod_v2` `localStorage` data, featuring defensive deep-merging, automatic daily rollover, undo toast stack, Low-Energy Mode, Rest Day Shield, 10-Minute Spark Quest timer, 30-day consistency heatmap, and portable JSON import/export.
 - **Blender Asset Ready:** Static `.glb` models, baked textures, or audio files can be placed in `public/assets/` and loaded via `useGLTF` inside the existing `<Suspense>` boundary.
 

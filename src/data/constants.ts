@@ -43,7 +43,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
  * 100-Level Kaizen Curve:
  * - Early levels feel welcoming (Lv 2 = 60 XP ≈ Day 1, Lv 10 ≈ 10 days)
  * - Mid levels reward consistency (Lv 50 ≈ 5 months)
- * - Level 100 = 44,649 XP (≈ 14–16 months of steady 1% daily practice)
+ * - Level 100 = 44,649 XP (approx. 14-16 months of steady 1% daily practice)
  */
 export function getXpForLevel(level: number): number {
   const clamped = Math.max(1, Math.min(MAX_LEVEL, Math.floor(level)));
@@ -121,7 +121,7 @@ export function getLevelProgress(totalXp: number): LevelProgress {
 }
 
 /**
- * Hobby Tree Leveling (1–100):
+ * Hobby Tree Leveling (1-100):
  * Gentle progression per hobby tree: 50 + 2*(lv-1)^2
  */
 export function getSkillLevelProgress(xp: number): {

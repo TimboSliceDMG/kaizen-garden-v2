@@ -17,7 +17,7 @@ export function HabitsCard({ habits, onToggleHabit, onAddHabit }: HabitsCardProp
         <div>
           <h2 className="font-serif-display m-0 text-[1.08rem] font-bold">Kaizen Micro-Habits</h2>
           <p className="m-0 mt-0.5 text-[0.78rem]" style={{ color: 'var(--text-muted)' }}>
-            Start with 1 glass of water — small daily wins compound
+            Start with 1 glass of water. Small daily wins compound
           </p>
         </div>
       </div>

@@ -27,13 +27,13 @@ export function WelcomeModal({ open, onDismiss }: WelcomeModalProps) {
           🌿 Welcome to Kaizen Garden
         </h2>
         <p className="m-0 mb-3 text-[0.88rem]" style={{ color: 'var(--text-muted)' }}>
-          <strong>Kaizen</strong> means continuous, gentle improvement—just{' '}
+          <strong>Kaizen</strong> means continuous, gentle improvement: just{' '}
           <strong>1% better every day</strong>. Start with one frictionless anchor (your morning
           glass of water), grow your interactive <strong>3D Kyoto Bonsai</strong> across 7 stages,
           and protect your peace with Low-Energy Mode and the Rest Day Shield.
         </p>
         <p className="m-0 mb-4 text-[0.82rem]" style={{ color: 'var(--text-muted)' }}>
-          Everything is saved privately in your browser with portable JSON backups anytime—now
+          Everything is saved privately in your browser with portable JSON backups anytime, now
           featuring ambient Web Audio chimes and interactive 3D relics.
         </p>
         <button

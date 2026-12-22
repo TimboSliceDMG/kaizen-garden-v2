@@ -210,7 +210,7 @@ export function useKaizenState(audio: AudioEngine) {
       const restDayToday = !prev.restDayToday;
       const today = getTodayStr();
       showToast(
-        restDayToday ? '🛡️ Rest Day Shield active — streak protected' : 'Rest Day Shield off',
+        restDayToday ? '🛡️ Rest Day Shield active: streak protected' : 'Rest Day Shield off',
       );
       return {
         ...prev,
