@@ -14,6 +14,7 @@
 
 ## Project-Specific Notes
 - Follow root `AGENTS.md` for V2 stack engineering, R3F performance, Web Audio, and GSAP UI/UX rules, and log architecture/config decisions in its **Agent Update Log**.
+- **Anti-Hallucination & Grounding Check (Strict):** Verify all file paths, symbols, package versions, schemas, env vars, and API signatures against actual files or tools before referencing them; never claim tests, builds, or visual checks passed without running them in the current turn; state unknowns explicitly instead of guessing.
 - Never use em-dashes, en-dashes, or double-dash prose punctuation in any UI copy, strings, comments, or documentation. Use commas, periods, colons, parentheses, or a single hyphen (`-`) instead.
 - Keep `kaizen_garden_prod_v2` `localStorage` persistence backwards-compatible.
 - Place any static Blender `.glb` assets in `public/assets/` and preload via `useGLTF.preload()`.
