@@ -23,9 +23,11 @@ function readInitialMute(): boolean {
 
 export function useAudioEngine(): AudioEngine {
   const ctxRef = useRef<AudioContext | null>(null);
+  const masterGainRef = useRef<GainNode | null>(null);
+  const compressorRef = useRef<DynamicsCompressorNode | null>(null);
   const [muted, setMuted] = useState<boolean>(readInitialMute);
 
-  const ensureContext = useCallback((): AudioContext | null => {
+  const ensureAudioGraph = useCallback((): { ctx: AudioContext; master: GainNode } | null => {
     if (muted) return null;
     if (typeof window === 'undefined') return null;
     if (!ctxRef.current) {
@@ -33,12 +35,29 @@ export function useAudioEngine(): AudioEngine {
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return null;
-      ctxRef.current = new AudioCtx();
+      const ctx = new AudioCtx();
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.9, ctx.currentTime);
+
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-16, ctx.currentTime);
+      compressor.knee.setValueAtTime(18, ctx.currentTime);
+      compressor.ratio.setValueAtTime(6, ctx.currentTime);
+      compressor.attack.setValueAtTime(0.005, ctx.currentTime);
+      compressor.release.setValueAtTime(0.15, ctx.currentTime);
+
+      master.connect(compressor);
+      compressor.connect(ctx.destination);
+
+      ctxRef.current = ctx;
+      masterGainRef.current = master;
+      compressorRef.current = compressor;
     }
     if (ctxRef.current.state === 'suspended') {
       void ctxRef.current.resume();
     }
-    return ctxRef.current;
+    if (!masterGainRef.current) return null;
+    return { ctx: ctxRef.current, master: masterGainRef.current };
   }, [muted]);
 
   const toggleMute = useCallback(() => {
@@ -54,30 +73,34 @@ export function useAudioEngine(): AudioEngine {
   }, []);
 
   const playDrop = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx) return;
+    const graph = ensureAudioGraph();
+    if (!graph) return;
+    const { ctx, master } = graph;
     const now = ctx.currentTime;
+    const jitter = 0.94 + Math.random() * 0.12;
     const notes = [587.33, 783.99, 1046.5];
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
       const t = now + i * 0.055;
-      osc.frequency.setValueAtTime(freq * 0.92, t);
-      osc.frequency.exponentialRampToValueAtTime(freq, t + 0.05);
+      const pitched = freq * jitter;
+      osc.frequency.setValueAtTime(pitched * 0.92, t);
+      osc.frequency.exponentialRampToValueAtTime(pitched, t + 0.05);
       gain.gain.setValueAtTime(0.0001, t);
       gain.gain.exponentialRampToValueAtTime(0.08 / (i + 1), t + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(master);
       osc.start(t);
       osc.stop(t + 0.45);
     });
-  }, [ensureContext]);
+  }, [ensureAudioGraph]);
 
   const playRake = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx) return;
+    const graph = ensureAudioGraph();
+    if (!graph) return;
+    const { ctx, master } = graph;
     const now = ctx.currentTime;
     const duration = 0.28;
     const sampleCount = Math.floor(ctx.sampleRate * duration);
@@ -102,16 +125,18 @@ export function useAudioEngine(): AudioEngine {
 
     source.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(master);
     source.start(now);
     source.stop(now + duration + 0.02);
-  }, [ensureContext]);
+  }, [ensureAudioGraph]);
 
   const playChime = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx) return;
+    const graph = ensureAudioGraph();
+    if (!graph) return;
+    const { ctx, master } = graph;
     const now = ctx.currentTime;
-    const freq = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
+    const jitter = 0.96 + Math.random() * 0.08;
+    const freq = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)] * jitter;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'triangle';
@@ -120,31 +145,34 @@ export function useAudioEngine(): AudioEngine {
     gain.gain.exponentialRampToValueAtTime(0.07, now + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(master);
     osc.start(now);
     osc.stop(now + 0.58);
-  }, [ensureContext]);
+  }, [ensureAudioGraph]);
 
   const playClick = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx) return;
+    const graph = ensureAudioGraph();
+    if (!graph) return;
+    const { ctx, master } = graph;
     const now = ctx.currentTime;
+    const jitter = 0.92 + Math.random() * 0.16;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+    osc.frequency.setValueAtTime(320 * jitter, now);
+    osc.frequency.exponentialRampToValueAtTime(160 * jitter, now + 0.045);
     gain.gain.setValueAtTime(0.045, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(master);
     osc.start(now);
     osc.stop(now + 0.06);
-  }, [ensureContext]);
+  }, [ensureAudioGraph]);
 
   const playEvolve = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx) return;
+    const graph = ensureAudioGraph();
+    if (!graph) return;
+    const { ctx, master } = graph;
     const now = ctx.currentTime;
     const chord = [261.63, 329.63, 392.0, 523.25, 659.25];
     chord.forEach((freq, i) => {
@@ -157,11 +185,11 @@ export function useAudioEngine(): AudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.065, t + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(master);
       osc.start(t);
       osc.stop(t + 1.0);
     });
-  }, [ensureContext]);
+  }, [ensureAudioGraph]);
 
   return { muted, toggleMute, playDrop, playRake, playChime, playClick, playEvolve };
 }

@@ -62,6 +62,7 @@ export function CourtyardEnvironment({
   const waterDropsRef = useRef<THREE.InstancedMesh>(null);
   const bambooGroupRef = useRef<THREE.Group>(null);
   const burstTimeRef = useRef<number>(-99);
+  const elapsedRef = useRef<number>(0);
 
   useCursor(sandHovered);
 
@@ -131,8 +132,10 @@ export function CourtyardEnvironment({
     [],
   );
 
-  useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime();
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    elapsedRef.current += dt;
+    const t = elapsedRef.current;
 
     if (bambooGroupRef.current) {
       bambooGroupRef.current.children.forEach((stalk, i) => {
@@ -158,7 +161,7 @@ export function CourtyardEnvironment({
 
     if (waterDropsRef.current) {
       if (burstTimeRef.current >= 0 && burstTimeRef.current < 1.35) {
-        burstTimeRef.current += delta;
+        burstTimeRef.current += dt;
         const bt = burstTimeRef.current;
         dropSeeds.forEach((d, i) => {
           const localT = Math.max(0, bt - d.offset);

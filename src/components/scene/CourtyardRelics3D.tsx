@@ -23,6 +23,7 @@ export function CourtyardRelics3D({
   const koiBRef = useRef<THREE.Group>(null);
   const steamRef = useRef<THREE.Group>(null);
   const petalInstRef = useRef<THREE.InstancedMesh>(null);
+  const elapsedRef = useRef<number>(0);
 
   useCursor(hovered);
 
@@ -48,8 +49,10 @@ export function CourtyardRelics3D({
 
   const dummy = useMemo(() => new THREE.Object3D(), []);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    elapsedRef.current += dt;
+    const t = elapsedRef.current;
 
     if (rippleRef.current) {
       const s = 0.65 + ((t * 0.55) % 1) * 1.1;

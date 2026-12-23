@@ -1,3 +1,4 @@
+import { useGSAP } from '@gsap/react';
 import { useCursor } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
@@ -33,6 +34,7 @@ export function BonsaiTree3D({
 }: BonsaiTree3DProps) {
   const rootRef = useRef<THREE.Group>(null);
   const canopyRef = useRef<THREE.Group>(null);
+  const elapsedRef = useRef<number>(0);
   const [hovered, setHovered] = useState(false);
 
   useCursor(hovered);
@@ -48,35 +50,52 @@ export function BonsaiTree3D({
   );
 
   // Subtle GSAP bounce when watered or evolving
-  useEffect(() => {
-    if (!rootRef.current || waterBurstTick === 0) return;
-    gsap.fromTo(
-      rootRef.current.scale,
-      { x: 1, y: 1, z: 1 },
-      {
-        x: 1.045,
-        y: 1.07,
-        z: 1.045,
-        duration: 0.22,
-        yoyo: true,
-        repeat: 1,
-        ease: 'power2.out',
-      },
-    );
-  }, [waterBurstTick, stageLevel]);
+  useGSAP(
+    () => {
+      if (!rootRef.current || waterBurstTick === 0) return;
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+      gsap.fromTo(
+        rootRef.current.scale,
+        { x: 1, y: 1, z: 1 },
+        {
+          x: 1.045,
+          y: 1.07,
+          z: 1.045,
+          duration: 0.22,
+          yoyo: true,
+          repeat: 1,
+          ease: 'power2.out',
+        },
+      );
+    },
+    { dependencies: [waterBurstTick, stageLevel] },
+  );
 
   // Smooth hover scale transition
-  useEffect(() => {
-    if (!rootRef.current) return;
-    const target = hovered ? 1.04 : 1;
-    gsap.to(rootRef.current.scale, {
-      x: target,
-      y: target,
-      z: target,
-      duration: 0.25,
-      ease: 'power2.out',
-    });
-  }, [hovered]);
+  useGSAP(
+    () => {
+      if (!rootRef.current) return;
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const target = hovered ? 1.04 : 1;
+      if (reducedMotion) {
+        rootRef.current.scale.set(target, target, target);
+        return;
+      }
+      gsap.to(rootRef.current.scale, {
+        x: target,
+        y: target,
+        z: target,
+        duration: 0.25,
+        ease: 'power2.out',
+      });
+    },
+    { dependencies: [hovered] },
+  );
 
   const branchGeometries = useMemo(() => {
     const geos: THREE.TubeGeometry[] = [];
@@ -223,9 +242,11 @@ export function BonsaiTree3D({
     [],
   );
 
-  useFrame((state) => {
+  useFrame((_, delta) => {
     if (!canopyRef.current) return;
-    const t = state.clock.getElapsedTime();
+    const dt = Math.min(delta, 0.05);
+    elapsedRef.current += dt;
+    const t = elapsedRef.current;
     canopyRef.current.rotation.z = Math.sin(t * 0.9) * 0.018;
     canopyRef.current.rotation.x = Math.cos(t * 0.7) * 0.012;
   });

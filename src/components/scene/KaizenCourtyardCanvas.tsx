@@ -1,4 +1,4 @@
-import { Html } from '@react-three/drei';
+import { ContactShadows, Environment, Html, Lightformer } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
@@ -118,6 +118,34 @@ export function KaizenCourtyardCanvas({
         />
 
         <Suspense fallback={<SceneLoader />}>
+          <Environment resolution={256} frames={1}>
+            <Lightformer
+              form="rect"
+              intensity={isDark ? 0.9 : 1.8}
+              color={isDark ? '#8ab4e0' : '#fff7e6'}
+              position={[0, 6, 3]}
+              rotation={[Math.PI / 2.6, 0, 0]}
+              scale={[10, 4, 1]}
+            />
+            <Lightformer
+              form="ring"
+              intensity={isDark ? 0.7 : 1.1}
+              color={isDark ? '#4ad295' : '#d5eadf'}
+              position={[-6, 3, -4]}
+              rotation={[0, Math.PI / 3, 0]}
+              scale={4}
+            />
+          </Environment>
+          <ContactShadows
+            position={[0, 0.008, 0]}
+            opacity={isDark ? 0.45 : 0.3}
+            scale={10.5}
+            blur={2.2}
+            far={4}
+            resolution={512}
+            frames={1}
+            color={isDark ? '#07111c' : '#24382c'}
+          />
           <CourtyardBackdrop isDark={isDark} />
           <CourtyardEnvironment
             sandPattern={sandPattern}
