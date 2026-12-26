@@ -11,9 +11,11 @@
   --secondary: #2d6a4f;
   --secondary-hover: #21513c;
   --secondary-soft: rgba(45, 106, 79, 0.12);
+  --secondary-text: #1d4e39;
   --warm: #d96b43;
   --warm-hover: #be5630;
   --warm-soft: rgba(217, 107, 67, 0.13);
+  --warm-text: #9a3f1e;
   --danger: #c0392b;
   --danger-soft: rgba(192, 57, 43, 0.12);
   --text: #1b2a26;
@@ -38,9 +40,11 @@
   --secondary: #7ea8e8;
   --secondary-hover: #98bcf0;
   --secondary-soft: rgba(126, 168, 232, 0.15);
+  --secondary-text: #98bcf0;
   --warm: #f2b84b;
   --warm-hover: #f6c86f;
   --warm-soft: rgba(242, 184, 75, 0.15);
+  --warm-text: #f2b84b;
   --danger: #f06a6a;
   --danger-soft: rgba(240, 106, 106, 0.16);
   --text: #ebf4f0;
@@ -224,7 +228,7 @@ body {
 .kg-pill-warm {
   background: var(--warm-soft);
   border-color: var(--warm);
-  color: var(--warm);
+  color: var(--warm-text);
 }
 
 .kg-tag {
@@ -243,7 +247,7 @@ body {
 .kg-tag-xp {
   background: var(--secondary-soft);
   border-color: var(--secondary);
-  color: var(--secondary);
+  color: var(--secondary-text);
 }
 
 .kg-tag-anchor {
@@ -259,7 +263,7 @@ body {
 .kg-tag-warm {
   background: var(--warm-soft);
   border-color: var(--warm);
-  color: var(--warm);
+  color: var(--warm-text);
 }
 
 .kg-check-box {
@@ -329,5 +333,5 @@ body {
 .kg-heat-rest {
   background: var(--warm-soft);
   border-color: var(--warm);
-  color: var(--warm);
+  color: var(--warm-text);
 }

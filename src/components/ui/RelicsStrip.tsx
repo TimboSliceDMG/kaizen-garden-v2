@@ -26,7 +26,7 @@ export function RelicsStrip({ unlockedRelics, onBuyRelic, onFocusRelic }: Relics
                 if (unlocked && rel.focusPreset) onFocusRelic(rel.focusPreset, rel.name);
               }}
               className={`flex flex-col items-center gap-0.5 rounded-lg border p-2 text-center text-[0.72rem] transition ${
-                unlocked ? 'cursor-pointer hover:opacity-90' : 'opacity-85'
+                unlocked ? 'cursor-pointer hover:opacity-90' : 'border-dashed'
               }`}
               style={{
                 borderColor: unlocked ? 'var(--secondary)' : 'var(--border)',
