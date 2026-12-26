@@ -3,6 +3,7 @@
 An interactive 3D Kyoto Zen courtyard and mindful habit tracker built around **Kaizen**: small, guilt-free daily wins that compound over time (`1.01^n`).
 
 > **Live Demo:** https://kaizen-garden-v2.netlify.app/
+> **GitHub Pages Migration:** `.github/workflows/deploy.yml` and Vite `base: '/kaizen-garden-v2/'` are configured for `https://timboslicedmg.github.io/kaizen-garden-v2/`. `netlify.toml` is flagged for removal once the GitHub Pages deployment is verified.
 
 ## Tech Stack
 
@@ -49,5 +50,23 @@ To type-check and build for production:
 
 ```bash
 npx tsc --noEmit
+npm test
 npm run build
+npm run test:e2e
 ```
+
+## Measured Results
+
+Measured from `npm run build` (Vite 8.4.4, 2,811 modules, 667 ms):
+
+| Asset | Raw Size | Gzip Size |
+| --- | ---: | ---: |
+| `dist/index.html` | 0.49 kB | 0.32 kB |
+| `dist/assets/index-BDE1NYYW.css` | 26.03 kB | 5.76 kB |
+| `dist/assets/index-Cq7SysK9.js` | 1,407.96 kB | 397.53 kB |
+
+Verification baseline:
+- **TypeScript:** `npx tsc --noEmit` with `@total-typescript/ts-reset` enabled (exit 0)
+- **Unit & RTL tests:** 7 passed (`src/data/statePersistence.test.ts`, `src/components/ui/StatusBar.test.tsx`)
+- **Playwright + axe-core:** 1 passed (`e2e/smoke.spec.ts`, `reducedMotion: 'reduce'`, WCAG 2.0/2.1 A/AA tags, 0 violations, 0 uncaught page errors)
+- **Hosting migration:** Prepared `.github/workflows/deploy.yml` and `base: '/kaizen-garden-v2/'` in `vite.config.ts`; remove `netlify.toml` after verifying the GitHub Pages URL.
